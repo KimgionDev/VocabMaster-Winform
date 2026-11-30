@@ -143,7 +143,7 @@ namespace VocabMaster
                 SELECT t.IdTuVung, t.TiengAnh, t.TiengViet, t.PhienAm, t.LoaiTu, t.DaThuoc
                 FROM TuVungKho tk
                 INNER JOIN TuVung t ON t.IdTuVung = tk.IdTuVung
-                WHERE tk.SoLanSai >= 1
+                WHERE tk.SoLanSai >= 1 AND t.DaThuoc = 0
                 ORDER BY tk.SoLanSai DESC, tk.NgaySaiCuoiCung DESC, tk.IdTuVung ASC";
 
             DataTable bangTuKho = new DatabaseHelper().LayDuLieu(sql);
